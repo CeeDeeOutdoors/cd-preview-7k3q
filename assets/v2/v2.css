@@ -514,3 +514,4 @@ body{background:#0A1A35}
 @media(min-width:1024px){.hero .hss .s-trial img{object-position:100% 50%}}
 /* Pass 37: "Why people book with us" is three reasons now (one-trainer item removed) */
 @media(min-width:900px){.why .rs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1023px){.hero .hss .s-grouse img{object-position:center 40%}}

@@ -401,3 +401,43 @@ body{background:#0A1A35}
 .hd.solid,.hd.s{box-shadow:0 1px 0 rgba(216,180,94,.35)}
 @media(min-width:900px){.pgh:not(.seal):before{background:radial-gradient(60% 80% at 16% 45%,rgba(24,52,99,.6),rgba(24,52,99,0) 72%),linear-gradient(90deg,#0A1A35 0%,#0A1A35 46%,rgba(10,26,53,.5) 50%,rgba(10,26,53,0) 60%)}}
 .card{box-shadow:inset 0 0 0 1px rgba(216,180,94,.38),0 18px 40px rgba(3,10,22,.35)}
+
+/* ===== Pass 33: lacquer / gloss finish (Pass 32 colors kept) ===== */
+:root{
+ --sheen:linear-gradient(118deg,rgba(255,255,255,0) 22%,rgba(255,255,255,.055) 36%,rgba(255,255,255,.018) 46%,rgba(255,255,255,0) 58%);
+ --gloss-top:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 18%);
+ --glaze:linear-gradient(180deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.025) 46%,rgba(255,255,255,0) 50%,rgba(0,0,0,.08) 100%);
+ --lac-gold:linear-gradient(180deg,#E4C474 0%,#D8B45E 42%,#C9A24A 58%,#B38D3A 100%);
+}
+/* section backgrounds: a soft diagonal light band and a top-down sheen over the Pass 32 navy */
+.band.a{background:var(--sheen),var(--gloss-top),radial-gradient(130% 70% at 50% 0%,#112850 0%,#0B1F3F 48%,#0A1A35 100%)}
+.band.b{background:var(--sheen),var(--gloss-top),linear-gradient(180deg,#0A1A35 0%,#08172F 60%,#071429 100%)}
+.band.c{background:var(--sheen),var(--gloss-top),radial-gradient(120% 75% at 50% 0%,#183463 0%,#0E2449 38%,#0B1F3F 62%,#0A1A35 100%)}
+.gen{background:var(--sheen),var(--gloss-top),linear-gradient(180deg,#0B1F3F 0%,#0A1A35 100%)}
+.why{background:var(--sheen),var(--gloss-top),#0A1A35}
+.rvw{background:var(--sheen),var(--gloss-top),radial-gradient(110% 90% at 15% 0%,#183463 0%,#0E2449 45%,#0A1A35 100%)}
+.rec{background:var(--sheen),var(--gloss-top),radial-gradient(120% 60% at 50% 0%,#183463 0%,#0B1F3F 52%,#071429 100%)}
+.trust{background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.015) 48%,rgba(255,255,255,0) 52%),linear-gradient(90deg,#071429,#0B1F3F 50%,#071429)}
+.pgh.seal{background:var(--sheen),radial-gradient(85% 55% at 78% 12%,#1D3C70 0%,#0E2449 42%,#071429 100%)}
+/* cards and panels: polished enamel, glaze on the top half, light top edge, deeper bottom shadow */
+.card,.why .r,.days li,.lead-res{background:var(--glaze),linear-gradient(180deg,#16305A 0%,#0B1F3F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(216,180,94,.34),inset 0 -24px 32px -24px rgba(0,0,0,.45),0 22px 44px -10px rgba(3,10,22,.6),0 2px 6px rgba(3,10,22,.35)}
+.card.gold{background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 46%,rgba(255,255,255,0) 50%),var(--lac-gold);box-shadow:inset 0 1px 0 rgba(255,250,232,.8),inset 0 -1px 0 rgba(90,64,20,.4),0 22px 44px -10px rgba(3,10,22,.6)}
+/* gold buttons: glass/lacquer */
+.b,.cl .ph,.sb a:first-child{background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 50%),var(--lac-gold);box-shadow:inset 0 1px 0 rgba(255,250,232,.85),inset 0 -1px 0 rgba(90,64,20,.45),0 8px 20px -6px rgba(3,10,22,.6)}
+.b:hover{background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 50%),var(--lac-gold)}
+/* outline buttons: dark glass */
+.b.o{background:linear-gradient(180deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 48%,rgba(255,255,255,0) 50%,rgba(0,0,0,.14) 100%),rgba(7,20,41,.35);box-shadow:inset 0 0 0 1.5px rgba(248,242,228,.6),inset 0 2px 0 rgba(255,255,255,.12),0 8px 20px -8px rgba(3,10,22,.6)}
+.b.o:hover{box-shadow:inset 0 0 0 1.5px var(--goldb),inset 0 2px 0 rgba(255,255,255,.14),0 8px 20px -8px rgba(3,10,22,.6)}
+.sb a:last-child{background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 50%),#0B1F3F}
+/* header: faint reflection line under the bar */
+.hd.solid{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 60%),rgba(10,26,53,.94)}
+.hd.solid:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.22) 50%,rgba(255,255,255,0));pointer-events:none}
+/* slow sheen sweep on hover (buttons and cards) */
+.b,.card,.why .r{position:relative;overflow:hidden;isolation:isolate}
+.b:after,.card:after,.why .r:after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.22) 50%,rgba(255,255,255,0));transform:translateX(-160%) skewX(-18deg);pointer-events:none;z-index:1}
+.card:after,.why .r:after{background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.07) 50%,rgba(255,255,255,0))}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .b:after,.card:after,.why .r:after{transition:transform 1.1s cubic-bezier(.2,.7,.1,1)}
+ .b:hover:after,.card:hover:after,.why .r:hover:after{transform:translateX(330%) skewX(-18deg)}
+}
+.card.gold .note{color:#071429}

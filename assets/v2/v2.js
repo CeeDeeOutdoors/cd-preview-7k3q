@@ -18,4 +18,17 @@
 
  // phone-only page video (rabbit hero): load only on phones, still image on desktop
  d.querySelectorAll('video.mob[data-src]').forEach(function(v){if(!matchMedia('(min-width:900px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}});
+ // Pass 34: Home logo intro, once per session; tap, key, wheel or scroll skips it
+ var H=d.documentElement,ov=d.querySelector('div.cdi');
+ if(ov){if(!H.classList.contains('intro')){ov.parentNode.removeChild(ov)}else{
+  var done=false,started=false,t1,ev=['pointerdown','keydown','wheel','touchmove','scroll'];
+  var finish=function(fast){if(done)return;done=true;clearTimeout(t1);ev.forEach(function(e){removeEventListener(e,skip,true)});
+   if(fast)H.classList.add('intro-fast');H.classList.add('intro-out');
+   setTimeout(function(){H.classList.remove('intro','intro-on','intro-out','intro-fast');if(ov.parentNode)ov.parentNode.removeChild(ov)},fast?900:2600)};
+  var skip=function(){finish(true)};
+  ev.forEach(function(e){addEventListener(e,skip,{capture:true,passive:true})});
+  var go=function(){if(started||done)return;started=true;requestAnimationFrame(function(){H.classList.add('intro-on');t1=setTimeout(function(){finish(false)},2700)})};
+  var im=ov.querySelector('img');
+  if(im.complete&&im.naturalWidth)go();else{im.addEventListener('load',go);im.addEventListener('error',skip);setTimeout(function(){if(!started)skip()},1600)}
+ }}
 })();

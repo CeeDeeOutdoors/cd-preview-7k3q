@@ -465,3 +465,19 @@ html.intro-fast .cdi{transition-duration:.45s}
 html.intro-fast .hero .in{transition-delay:.1s;transition-duration:.5s}
 html.intro-fast .hd{transition-delay:.15s;transition-duration:.4s}
 @media(prefers-reduced-motion:reduce){html.intro .cdi{display:none}html.intro .hero .in,html.intro .hd{opacity:1;transform:none}}
+
+/* ===== Pass 34b: desktop Home hero - headline column on navy at left, setter uncovered on the right ===== */
+@media(min-width:1024px){
+ .hero:after{background:linear-gradient(180deg,rgba(7,20,41,.6) 0%,rgba(7,20,41,0) 13%,rgba(7,20,41,0) 80%,rgba(10,26,53,.75) 100%)}
+ .hero:before{background:radial-gradient(60% 90% at 12% 70%,rgba(24,52,99,.45),rgba(24,52,99,0) 70%),linear-gradient(90deg,#0A1A35 0%,#0A1A35 31%,rgba(10,26,53,.86) 38%,rgba(10,26,53,.32) 45%,rgba(10,26,53,0) 52%)}
+ .hero video,.hero .pst{left:30%;width:70%;object-position:28% 45%}
+ .hero .in{top:0;display:flex;align-items:flex-end}
+ .hero .in .w{width:100%}
+ .hero .in .w>*{max-width:min(470px,33vw)}
+ .hero .in .w>.cta{max-width:none}
+ .hero h1{font-size:clamp(58px,5.4vw,96px)}
+ .hero .lede{font-size:clamp(18px,1.5vw,23px)}
+ .hero .fm{max-width:min(470px,33vw)}
+}
+/* Pass 34b: cleaner handoff - logo leaves faster with a slight scale-down while the navy cross-fades */
+html.intro-out .cdi .lg{opacity:0;transform:scale(.94);transition:opacity .65s cubic-bezier(.4,0,.7,1),transform .9s cubic-bezier(.4,0,.2,1)}

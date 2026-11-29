@@ -14,7 +14,7 @@
  var v=d.querySelector('.hero video');
  if(v){var wide=matchMedia('(min-width:900px) and (orientation:landscape)').matches;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.remove();}
-  else{v.poster=wide?v.dataset.pd:v.dataset.pm;v.src=wide?v.dataset.d:v.dataset.m;var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+  else{v.poster=wide?v.dataset.pd:v.dataset.pm;var hold=wide&&d.documentElement.classList.contains('intro');if(hold){v.removeAttribute('autoplay');v.autoplay=false;v.preload='auto';window.__cdHeroHold=v}v.src=wide?v.dataset.d:v.dataset.m;if(!hold){var p=v.play();if(p&&p.catch)p.catch(function(){});}}}
 
  // phone-only page video (rabbit hero): load only on phones, still image on desktop
  d.querySelectorAll('video.mob[data-src]').forEach(function(v){if(!matchMedia('(min-width:900px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}});
@@ -23,7 +23,7 @@
  if(ov){if(!H.classList.contains('intro')){ov.parentNode.removeChild(ov)}else{
   var done=false,started=false,t1,ev=['pointerdown','keydown','wheel','touchmove','scroll'];
   var finish=function(fast){if(done)return;done=true;clearTimeout(t1);ev.forEach(function(e){removeEventListener(e,skip,true)});
-   if(fast)H.classList.add('intro-fast');H.classList.add('intro-out');
+   if(fast)H.classList.add('intro-fast');H.classList.add('intro-out');var hv=window.__cdHeroHold;if(hv){try{hv.currentTime=0}catch(e){}var hp=hv.play();if(hp&&hp.catch)hp.catch(function(){})}
    setTimeout(function(){H.classList.remove('intro','intro-on','intro-out','intro-fast');if(ov.parentNode)ov.parentNode.removeChild(ov)},fast?900:2600)};
   var skip=function(){finish(true)};
   ev.forEach(function(e){addEventListener(e,skip,{capture:true,passive:true})});

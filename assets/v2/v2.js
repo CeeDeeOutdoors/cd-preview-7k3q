@@ -18,4 +18,15 @@
 
  // phone-only page video (rabbit hero): load only on phones, still image on desktop
  d.querySelectorAll('video.mob[data-src]').forEach(function(v){if(!matchMedia('(min-width:900px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}});
+
+ // Pass 35b: Home hero logo - centre it in the clear photo area between the header and the eyebrow (below 1024px)
+ var hl=d.querySelector('.hero .hlogo');
+ if(hl){var hlg=hl.querySelector('.lg'),hro=hl.parentNode,hk=hro.querySelector('.k'),hhd=d.querySelector('.hd');
+  var place=function(){
+   if(innerWidth>=1024||!hk){hlg.style.width='';hlg.style.top='';hlg.style.display='';hl.classList.add('pos');return}
+   var r0=hro.getBoundingClientRect().top,top=(hhd?hhd.getBoundingClientRect().bottom:64)-r0+14,bot=hk.getBoundingClientRect().top-r0-26,av=bot-top;
+   if(av<70){hlg.style.display='none';hl.classList.add('pos');return}
+   var w=Math.min(innerWidth*0.8,360,av*0.86*1600/769);hlg.style.display='';hlg.style.width=Math.round(w)+'px';hlg.style.top=Math.round((top+bot)/2)+'px';hl.classList.add('pos')};
+  place();addEventListener('resize',place);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
+  hl.addEventListener('animationend',function(e){if(e.target===hl)removeEventListener('resize',place)})}
 })();

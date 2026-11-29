@@ -474,3 +474,14 @@ body{background:#0A1A35}
  .hero .hlogo .lg{top:48%;left:62%;width:min(40vw,600px)}
 }
 @media(prefers-reduced-motion:reduce){.hero .hlogo{display:none}}
+/* Pass 35b: logo sits centered in the clear photo area above the eyebrow (placed by v2.js on phones/tablets);
+   the logo is fully gone (1.4s to 2.0s) before the navy layer cross-fades to the setter (1.9s to 3.1s) */
+.hero .hlogo{animation:hlfade 1.2s cubic-bezier(.35,.15,.55,.95) 1.9s both}
+.hero .hlogo .lg{animation:hlscale 2s cubic-bezier(.3,0,.2,1) both,hlout .6s cubic-bezier(.4,0,.6,1) 1.4s both}
+.hero .hlogo:not(.pos) .lg{visibility:hidden}
+@keyframes hlout{from{opacity:1}to{opacity:0}}
+/* Pass 35b: phones/tablets always keep at least a 260px photo zone above the eyebrow (short phones grow the hero a little instead of squeezing the photo) */
+@media(max-width:1023px){
+ .hero{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+ .hero .in{position:relative;padding-top:260px}
+}

@@ -15,4 +15,7 @@
  if(v){var wide=matchMedia('(min-width:900px) and (orientation:landscape)').matches;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.remove();}
   else{v.poster=wide?v.dataset.pd:v.dataset.pm;v.src=wide?v.dataset.d:v.dataset.m;var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+
+ // phone-only page video (rabbit hero): load only on phones, still image on desktop
+ d.querySelectorAll('video.mob[data-src]').forEach(function(v){if(!matchMedia('(min-width:900px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}});
 })();

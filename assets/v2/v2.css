@@ -460,7 +460,7 @@ body{background:#0A1A35}
 /* ===== Pass 35: Home hero opens on the Cee Dee logo, then cross-fades to the setter (hero media area only, every load, non-blocking) ===== */
 .hero .hlogo{position:absolute;inset:0;z-index:0;pointer-events:none;
  background:radial-gradient(70% 46% at 50% 22%,rgba(40,74,130,.55),rgba(19,41,79,0) 70%),linear-gradient(118deg,rgba(255,255,255,0) 26%,rgba(255,255,255,.06) 40%,rgba(255,255,255,.015) 50%,rgba(255,255,255,0) 62%),linear-gradient(180deg,#13294F 0%,#0B1F3F 34%,#0A1A35 60%);
- animation:hlfade 1.2s cubic-bezier(.45,0,.25,1) 1.5s both}
+ animation:hlfade 1.2s cubic-bezier(.35,.15,.55,.95) 1.5s both}
 .hero .hlogo .lg{position:absolute;left:50%;top:calc(64px + (44svh - 64px)/2);width:min(80vw,360px);transform:translate(-50%,-50%);animation:hlscale 2.7s cubic-bezier(.3,0,.2,1) both}
 .hero .hlogo img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 32px rgba(3,10,22,.55))}
 .hero .hlogo .lg:after{content:"";position:absolute;inset:0;-webkit-mask:url('../img/v2/logo-intro-800.webp') center/contain no-repeat;mask:url('../img/v2/logo-intro-800.webp') center/contain no-repeat;

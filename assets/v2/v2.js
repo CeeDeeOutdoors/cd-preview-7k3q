@@ -24,9 +24,30 @@
  if(hl){var hlg=hl.querySelector('.lg'),hro=hl.parentNode,hk=hro.querySelector('.k'),hhd=d.querySelector('.hd');
   var place=function(){
    if(innerWidth>=1024||!hk){hlg.style.width='';hlg.style.top='';hlg.style.display='';hl.classList.add('pos');return}
-   var r0=hro.getBoundingClientRect().top,top=(hhd?hhd.getBoundingClientRect().bottom:64)-r0+14,bot=hk.getBoundingClientRect().top-r0-26,av=bot-top;
+   var r0=hro.getBoundingClientRect().top,top=(hhd?hhd.getBoundingClientRect().bottom:64)-r0+14,bot=hk.getBoundingClientRect().top-r0-26,av=bot-top;hro.style.setProperty('--hz',Math.round(bot+26+8)+'px');
    if(av<70){hlg.style.display='none';hl.classList.add('pos');return}
    var w=Math.min(innerWidth*0.8,360,av*0.86*1600/769);hlg.style.display='';hlg.style.width=Math.round(w)+'px';hlg.style.top=Math.round((top+bot)/2)+'px';hl.classList.add('pos')};
   place();addEventListener('resize',place);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
-  hl.addEventListener('animationend',function(e){if(e.target===hl)removeEventListener('resize',place)})}
+  }
+
+ // Pass 36: hero picture cycle - setter (video) -> fish -> ice -> grouse -> trial -> setter ...; images lazy-load after the setter
+ var hss=d.querySelector('.hero .hss'),hv=d.querySelector('.hero video');
+ if(hss&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var sl=[].slice.call(hss.querySelectorAll('.s')),cur=-1,HOLD=5200,FADE=1200;
+  var load=function(){sl.forEach(function(s){var so=s.querySelector('source'),im=s.querySelector('img');if(so&&so.dataset.srcset){so.srcset=so.dataset.srcset;so.removeAttribute('data-srcset')}if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute('data-src')}})};
+  var ready=function(i){var im=sl[i].querySelector('img');return im.complete&&im.naturalWidth>0};
+  var vplay=function(){if(!hv)return;try{hv.currentTime=0}catch(e){}var p=hv.play();if(p&&p.catch)p.catch(function(){})};
+  var step=function(){
+   var nx=cur+1;
+   if(nx>=sl.length){var last=sl[cur];vplay();last.classList.remove('on');setTimeout(function(){last.classList.remove('top')},FADE);cur=-1;setTimeout(step,HOLD);return}
+   if(!ready(nx)){setTimeout(step,500);return}
+   var s=sl[nx],prev=cur>=0?sl[cur]:null;
+   s.classList.add('top','on');if(prev)prev.classList.remove('top');
+   setTimeout(function(){if(prev)prev.classList.remove('on');if(hv&&nx===0)hv.pause()},FADE+50);
+   cur=nx;setTimeout(step,HOLD)};
+  // the setter gets a fresh start under the navy as the logo leaves (1.9s), then holds ~4.4s before the first photo
+  setTimeout(vplay,1900);
+  var t0=function(){setTimeout(load,800)};if(d.readyState==='complete')t0();else addEventListener('load',t0);
+  setTimeout(step,6300);
+ }
 })();

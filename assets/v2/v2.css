@@ -485,3 +485,30 @@ body{background:#0A1A35}
  .hero{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
  .hero .in{position:relative;padding-top:260px}
 }
+
+/* ===== Pass 36: Home hero picture area cycles setter -> fish -> ice -> grouse -> trial, then back to the setter ===== */
+.hero .hss{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero .hss .s{position:absolute;inset:0;opacity:0;visibility:hidden;background:#0A1A35;transition:opacity 1.2s cubic-bezier(.35,.15,.55,.95),visibility 0s 1.2s}
+.hero .hss .s.on{opacity:1;visibility:visible;transition:opacity 1.2s cubic-bezier(.35,.15,.55,.95),visibility 0s}
+.hero .hss .s.top{z-index:2}
+.hero .hss img{position:absolute;left:0;top:0;width:100%;height:var(--hz,44%);object-fit:cover;object-position:center;transform-origin:var(--o,50% 50%);
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 70%,transparent 100%)}
+.hero .hss .s-ice img{object-position:center 30%}
+.hero .hss .s-trial img{object-position:center 40%}
+.hero .hss .s.on img{animation:hskb 6.4s linear both}
+@keyframes hskb{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media(min-width:1024px){
+ .hero .hss .s{left:30%;background:#0A1A35}
+ .hero .hss img{height:100%;-webkit-mask-image:none;mask-image:none;object-position:center}
+}
+@media(prefers-reduced-motion:reduce){.hero .hss{display:none}}
+/* Pass 36 phones: photos sit above the hero's dark fade (their own soft mask into navy), header keeps a light top shade */
+@media(max-width:1023px){
+ .hero .hss{z-index:1}.hero .hlogo{z-index:1}
+ .hero .hss img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 100%)}
+ .hero .hss .s:after{content:"";position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(180deg,rgba(7,20,41,.6),rgba(7,20,41,0))}
+ .hero .hss .s-fish img{object-position:100% 50%}
+ .hero .hss .s-ice img{object-position:center 100%}
+}
+.hero .hss .s-fish{--o:70% 50%!important}
+@media(min-width:1024px){.hero .hss .s-trial img{object-position:100% 50%}}

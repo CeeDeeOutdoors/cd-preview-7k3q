@@ -47,7 +47,7 @@ body.lock{overflow:hidden}
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--n1)}
 .hero video,.hero .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,37,71,.55) 0%,rgba(22,53,99,0) 18%,rgba(22,53,99,0) 30%,rgba(27,58,107,.6) 46%,rgba(24,55,102,.9) 64%,#163563 86%,#163563 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,37,71,.55) 0%,rgba(22,53,99,0) 16%,rgba(22,53,99,0) 24%,rgba(24,55,102,.72) 34%,rgba(22,53,99,.94) 46%,#163563 60%,#163563 100%)}
 .hero .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 .hero .k{display:flex;align-items:center;gap:12px;color:var(--goldb);text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .hero .k:before{content:"";width:28px;height:1px;background:var(--gold)}
@@ -227,6 +227,8 @@ body.lock{overflow:hidden}
  .pgh.land>picture img{position:relative;height:100%}
  .pgh.land:after{top:68px;bottom:auto;height:calc((100vw)*10.5/16);background:linear-gradient(180deg,rgba(22,53,99,0) 55%,#163563 100%)}
  .pgh.land .in{padding-top:6px}
+ .pgh.land>img.desk{display:none}
+ .pgh.land>video{position:relative;display:block;height:auto;aspect-ratio:16/10.5;object-position:50% 62%}
 }
 /* bands */
 .band{position:relative;padding:76px 0 80px;border-top:1px solid rgba(237,199,88,.4)}
@@ -371,3 +373,15 @@ body.lock{overflow:hidden}
 
 .pgh .desk{display:none}
 @media(min-width:900px){.pgh .desk{display:block}.pgh video.mob{display:none}}
+
+/* Pass 31b: desktop inner heroes - photo on the right, headline on calm blue at left */
+@media(min-width:900px){
+ .pgh:not(.seal)>img:not(.lock),.pgh:not(.seal)>picture,.pgh:not(.seal)>video{left:46%;width:54%}
+ .pgh:not(.seal) h1{font-size:clamp(56px,5.6vw,96px)}
+ .pgh:not(.seal) .in .w>*{max-width:min(540px,38vw)}
+ .pgh:not(.seal) .chips{max-width:min(560px,40vw)}
+ .pgh:not(.seal) .in .w>.cta{max-width:none}
+ .pgh .cta .b{white-space:nowrap}
+ .pgh:not(.seal):before{background:linear-gradient(90deg,#163563 0%,#163563 46%,rgba(22,53,99,.5) 50%,rgba(22,53,99,0) 60%)}
+ .pgh:not(.seal):after{background:linear-gradient(180deg,rgba(15,37,71,.55) 0%,rgba(22,53,99,0) 16%,rgba(22,53,99,0) 72%,#163563 100%)}
+}

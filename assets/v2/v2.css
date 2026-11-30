@@ -246,7 +246,8 @@ body.lock{overflow:hidden}
 .days li:before{counter-increment:d;content:counter(d,decimal-leading-zero);position:absolute;left:22px;top:22px;font-family:var(--disp);font-weight:600;font-size:26px;color:var(--goldb);line-height:1}
 .days b{display:block;font-family:var(--disp);font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.02em;color:var(--cream);line-height:1.05}
 .days p{font-size:15px;color:#E4DFD3;margin-top:6px;line-height:1.55}
-@media(min-width:900px){.days{grid-template-columns:repeat(2,1fr)}.days.four{grid-template-columns:repeat(4,1fr)}.days li{padding:30px 26px 28px 26px}.days li:before{position:static;display:block;margin-bottom:14px}}
+@media(min-width:900px){.days{grid-template-columns:repeat(2,1fr)}.days.four{grid-template-columns:repeat(4,1fr)}
+.days.three{grid-template-columns:repeat(3,1fr)}.days li{padding:30px 26px 28px 26px}.days li:before{position:static;display:block;margin-bottom:14px}}
 /* photo strip */
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 22px 6px;margin:0 -22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
